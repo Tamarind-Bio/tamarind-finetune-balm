@@ -1,0 +1,16 @@
+# Test environment (CPU). Same pins as the Dockerfile; torch comes from the CPU index in CI.
+torch==2.6.0
+transformers==4.53.2
+tokenizers==0.21.2
+huggingface_hub==0.33.4
+accelerate==1.8.1
+peft==0.16.0
+pydantic==2.11.7
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.13.1
+pyyaml
+tqdm
+pytest
+https://github.com/Tamarind-Bio/tamarind-cli/archive/23aa8b33d5e0af24c53518a4eb9739329696eecf.tar.gz

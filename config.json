@@ -1,0 +1,40 @@
+{
+  "displayName": "BALM Binding Affinity Finetuning",
+  "description": "Finetune BALM (a protein language model and a chemical language model joined by learned projections) on a CSV of protein sequences, drug SMILES and a measured binding affinity (pKd, pKi or similar). Reports the loss and validation Spearman per epoch and the best checkpoint; the trained model predicts affinity for new protein-ligand pairs.",
+  "gpuType": "L40S",
+  "memory": "24Gi",
+  "cpu": 3,
+  "inputs": [
+    {
+      "name": "csvFile",
+      "type": "file",
+      "extension": [
+        "csv"
+      ],
+      "required": true,
+      "displayName": "Training Data (Sequence + Property)",
+      "descr": "CSV with one row per protein-ligand pair: a protein sequence column, a drug SMILES column and a label column. Rows missing any of the three are dropped."
+    },
+    {
+      "name": "proteinColumn",
+      "type": "text",
+      "required": true,
+      "displayName": "Protein Column",
+      "descr": "Column in the CSV containing protein sequences."
+    },
+    {
+      "name": "drugColumn",
+      "type": "text",
+      "required": true,
+      "displayName": "Drug Column",
+      "descr": "Column in the CSV containing drug SMILES."
+    },
+    {
+      "name": "labelColumn",
+      "type": "text",
+      "required": true,
+      "displayName": "Label Column",
+      "descr": "Column in the CSV containing the label to predict, on the pKd scale (for example pKi). The pretrained model maps labels from 2 to 10 onto its output range; labels outside saturate."
+    }
+  ]
+}

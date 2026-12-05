@@ -127,6 +127,8 @@ def run_job(cfg: JobConfig, *, sidecar_extra: dict | None = None) -> None:
     config_data = balm_core.config_dict(cfg.config)
     configs = balm_core.load_configs(config_data)
     model = balm_core.build_model(configs, is_training=True, device=device)
+    # The pretrained BALM checkpoint build_model loaded, not the two backbones it was itself built from.
+    tm.base_model(configs.model_configs.checkpoint_path)
     pkd_lower_bound, pkd_upper_bound = balm_core.pkd_bounds(configs)
     protein_tokenizer, drug_tokenizer = balm_core.build_tokenizers(configs)
 

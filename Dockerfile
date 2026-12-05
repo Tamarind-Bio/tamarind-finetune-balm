@@ -11,7 +11,7 @@ RUN pip install --no-cache-dir \
 
 # The SDK from a pinned commit of the public repo: PyPI 0.7.1 lacks tm.log_dataset and @tm.splitter.
 RUN pip install --no-cache-dir \
-    https://github.com/Tamarind-Bio/tamarind-cli/archive/23aa8b33d5e0af24c53518a4eb9739329696eecf.tar.gz
+    https://github.com/Tamarind-Bio/tamarind-cli/archive/c8aca7ebf7a488032334caa7f3eb719caeb75183.tar.gz
 
 # The three Hugging Face repos BALM names in default_configs/balm_peft.yaml (about 1.2 GB), from the public hub at pinned revisions with
 # sha256 checks, baked OUTSIDE /app (uploaded source replaces /app; the run has no network). The predictor needs all three too: it

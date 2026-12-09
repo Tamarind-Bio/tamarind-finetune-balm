@@ -13,28 +13,32 @@
       ],
       "required": true,
       "displayName": "Training Data (Sequence + Property)",
-      "descr": "CSV with one row per protein-ligand pair: a protein sequence column, a drug SMILES column and a label column. Rows missing any of the three are dropped."
+      "descr": "CSV with one row per protein-ligand pair: a protein sequence column, a drug SMILES column and a label column. Rows missing any of the three are dropped.",
+      "example": "balm-finetune-example.csv"
     },
     {
       "name": "proteinColumn",
-      "type": "text",
+      "type": "column",
       "required": true,
       "displayName": "Protein Column",
-      "descr": "Column in the CSV containing protein sequences."
+      "descr": "Column in the CSV containing protein sequences.",
+      "example": "protein"
     },
     {
       "name": "drugColumn",
-      "type": "text",
+      "type": "column",
       "required": true,
       "displayName": "Drug Column",
-      "descr": "Column in the CSV containing drug SMILES."
+      "descr": "Column in the CSV containing drug SMILES.",
+      "example": "drug"
     },
     {
       "name": "labelColumn",
-      "type": "text",
+      "type": "column",
       "required": true,
       "displayName": "Label Column",
-      "descr": "Column in the CSV containing the label to predict, on the pKd scale (for example pKi). The pretrained model maps labels from 2 to 10 onto its output range; labels outside saturate."
+      "descr": "Column in the CSV containing the label to predict, on the pKd scale (for example pKi). The pretrained model maps labels from 2 to 10 onto its output range; labels outside saturate.",
+      "example": "pKi"
     }
   ]
 }
